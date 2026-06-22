@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Campus Assistant - Premium Advisor Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <div id="loading-screen" class="loading-overlay">
+        <div class="loader-spinner"></div>
+        <h3>Configuring Decarbonization Workspace...</h3>
+    </div>
+
+    <div id="toast-container" class="toast-wrapper"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-leaf environment-pulse"></i>
+            <span>EcoCampus AI</span>
+        </div>
+        <div class="nav-links">
+            <a href="#dashboard" class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="#chatbot" class="nav-item"><i class="fa-solid fa-robot"></i> AI Chat</a>
+            <a href="#calculators" class="nav-item"><i class="fa-solid fa-sliders"></i> Smart Tools</a>
+            <a href="#responsible-ai" class="nav-item"><i class="fa-solid fa-scale-balanced"></i> Responsible AI</a>
+        </div>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="btn-theme" title="Toggle Theme Matrix">
+                <i class="fa-solid fa-sun"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="app-container">
+        
+        <section id="dashboard" class="app-section active">
+            <div class="hero-banner">
+                <h1>Green Campus Assistant</h1>
+                <p>AI-Driven Decarbonization Ecosystem & Carbon Mitigation Tooling. Built in alignment with UN Sustainable Development Goals (SDG 6, 7, 12, 13).</p>
+                <div class="hero-counters">
+                    <div class="counter-node"><span class="counter-val" data-target="13">0</span><h5>Primary SDG</h5></div>
+                    <div class="counter-node"><span class="counter-val" data-target="84">0</span><h5>Avg Eco-Score</h5></div>
+                    <div class="counter-node"><span class="counter-val" data-target="100">0</span><h5>% Data Secure</h5></div>
+                </div>
+            </div>
+
+            <h2 class="section-title"><i class="fa-solid fa-gauge-high"></i> Campus Performance Overview</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card main-meter-box">
+                    <h3>Aggregate Green Score</h3>
+                    <div class="circular-progress-wrapper">
+                        <svg class="progress-ring-svg" width="160" height="160">
+                            <circle class="progress-ring-bg" stroke="#e6e6e6" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                            <circle id="global-score-ring" class="progress-ring-fill" stroke="var(--primary-glow)" stroke-width="12" stroke-dasharray="439.82" stroke-dashoffset="439.82" fill="transparent" r="70" cx="80" cy="80"/>
+                        </svg>
+                        <div id="global-score-text" class="progress-ring-value">0%</div>
+                    </div>
+                    <div id="global-rating-badge" class="rating-badge rank-good">Calculating Data...</div>
+                </div>
+
+                <div class="dashboard-card progress-loops-box">
+                    <h3>Sub-System Sustainability Vectors</h3>
+                    <div class="vector-row">
+                        <span class="label">Energy Efficiency Score</span>
+                        <div class="bar-shell"><div id="energy-progress-bar" class="bar-fill" style="width: 0%"></div></div>
+                        <span id="energy-progress-txt" class="val-txt">0%</span>
+                    </div>
+                    <div class="vector-row">
+                        <span class="label">Water Conservation Score</span>
+                        <div class="bar-shell"><div id="water-progress-bar" class="bar-fill" style="width: 0%"></div></div>
+                        <span id="water-progress-txt" class="val-txt">0%</span>
+                    </div>
+                    <div class="vector-row">
+                        <span class="label">Waste Management Score</span>
+                        <div class="bar-shell"><div id="waste-progress-bar" class="bar-fill" style="width: 0%"></div></div>
+                        <span id="waste-progress-txt" class="val-txt">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card report-generation-hub">
+                <h3><i class="fa-solid fa-file-invoice-dollar"></i> AI Executive Sustainability Audit Suite</h3>
+                <p>Compile all calculations, asset evaluations, and environmental impacts into an official PDF report.</p>
+                <button id="trigger-report-btn" class="btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Institutional Audit</button>
+                <div id="report-output-box" class="report-render-box dynamic-hidden">
+                    <div id="printable-report-content" class="report-print-node">
+                        </div>
+                    <button id="download-pdf-btn" class="btn-secondary"><i class="fa-solid fa-download"></i> Export Document as PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="chatbot" class="app-section">
+            <h2 class="section-title"><i class="fa-solid fa-comments"></i> AI Sustainability Agent Workspace</h2>
+            <div class="chat-layout-container">
+                <div class="chat-quick-tags">
+                    <button class="quick-suggest-btn" data-query="How can I save electricity on campus?">💡 Energy Actions</button>
+                    <button class="quick-suggest-btn" data-query="How can we reduce student water wastage?">💧 Water Methods</button>
+                    <button class="quick-suggest-btn" data-query="What are sustainable campus practices for waste plastic?">♻️ Material Cycles</button>
+                </div>
+                <div id="chat-messages-viewport" class="chat-history-viewport">
+                    <div class="chat-bubble bot-bubble">
+                        <p>Welcome to the core decarbonization engine. Ask me anything about utility footprints, SDG implementations, or resource management.</p>
+                        <span class="chat-time">System Agent</span>
+                    </div>
+                </div>
+                <div id="chat-loading-node" class="chat-loading-dot-row dynamic-hidden">
+                    <span></span><span></span><span></span>
+                </div>
+                <form id="chat-input-form" class="chat-control-form">
+                    <input type="text" id="chat-user-input" placeholder="Query agent regarding resource efficiency models..." required autocomplete="off">
+                    <button type="submit" class="btn-chat-send"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <section id="calculators" class="app-section">
+            <h2 class="section-title"><i class="fa-solid fa-screwdriver-wrench"></i> AI Resource Auditing Utilities</h2>
+            <div class="calculators-grid">
+
+                <div class="dashboard-card tool-card">
+                    <h3><i class="fa-solid fa-calculator"></i> Footprint Baselines</h3>
+                    <form id="footprint-calculator-form">
+                        <div class="form-group">
+                            <label>Daily Climate AC Operations (Hours)</label>
+                            <input type="number" id="input-ac-use" min="0" max="24" value="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Daily Circulation Fans (Hours)</label>
+                            <input type="number" id="input-fan-use" min="0" max="24" value="8" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Active Workstation Infrastructure (Hours)</label>
+                            <input type="number" id="input-pc-use" min="0" max="24" value="6" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Weekly Material Paper Printing (Pages)</label>
+                            <input type="number" id="input-paper-use" min="0" value="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Per Capita Fluids Usage (Liters)</label>
+                            <input type="number" id="input-water-use" min="0" value="45" required>
+                        </div>
+                        <button type="submit" class="btn-submit-tool w-100">Sync Baseline Configurations</button>
+                    </form>
+                </div>
+
+                <div class="dashboard-card tool-card">
+                    <h3><i class="fa-solid fa-dumpster"></i> AI Waste Classifier</h3>
+                    <div class="form-group">
+                        <label>Enter item name or material compound description</label>
+                        <div class="input-action-row">
+                            <input type="text" id="waste-item-input" placeholder="e.g., Lithium Ion Laptop Battery, PET Bottle..." list="waste-suggestions">
+                            <datalist id="waste-suggestions">
+                                <option value="Plastic Bottle">
+                                <option value="Battery">
+                                <option value="Banana Peel">
+                                <option value="Paper">
+                                <option value="Glass Bottle">
+                            </datalist>
+                            <button id="trigger-waste-btn" class="btn-action-trigger"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                    </div>
+                    <div id="waste-output-card" class="inner-response-node dynamic-hidden">
+                        <h4>Classification Result:</h4>
+                        <p><strong>Category:</strong> <span id="waste-res-cat">-</span></p>
+                        <p><strong>Disposal:</strong> <span id="waste-res-method">-</span></p>
+                        <p><strong>Impact Matrix:</strong> <span id="waste-res-impact">-</span></p>
+                        <p><strong>Circular Re-use:</strong> <span id="waste-res-suggest">-</span></p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card tool-card">
+                    <h3><i class="fa-solid fa-bolt"></i> AI Power Efficiency Auditor</h3>
+                    <div class="form-row-dual">
+                        <div class="form-group">
+                            <label>Total Ambient Lights</label>
+                            <input type="number" id="energy-lights" value="45">
+                        </div>
+                        <div class="form-group">
+                            <label>Target Active AC Loops</label>
+                            <input type="number" id="energy-ac" value="4">
+                        </div>
+                    </div>
+                    <button id="trigger-energy-btn" class="btn-submit-tool w-100">Run Optimization Simulation</button>
+                    <div id="energy-output-card" class="inner-response-node dynamic-hidden">
+                        <h4>Energy Vector Analysis:</h4>
+                        <p id="energy-res-analysis"></p>
+                        <p><strong>Inefficiencies Found:</strong> <span id="energy-res-faults"></span></p>
+                        <p><strong>Strategic Mitigations:</strong> <span id="energy-res-fix"></span></p>
+                        <p class="highlight-green"><strong>Financial & Carbon Savings:</strong> <span id="energy-res-savings"></span></p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card tool-card">
+                    <h3><i class="fa-solid fa-droplet"></i> AI Hydrology Auditor</h3>
+                    <div class="form-row-dual">
+                        <div class="form-group">
+                            <label>Daily Input Bulk (Liters)</label>
+                            <input type="number" id="water-bulk" value="5000">
+                        </div>
+                        <div class="form-group">
+                            <label>Active Consumer Headcount</label>
+                            <input type="number" id="water-population" value="150">
+                        </div>
+                    </div>
+                    <button id="trigger-water-btn" class="btn-submit-tool w-100">Evaluate Hydraulic Footprint</button>
+                    <div id="water-output-card" class="inner-response-node dynamic-hidden">
+                        <h4>Hydraulic Footprint Metrics:</h4>
+                        <p><strong>Efficiency Rating:</strong> <span id="water-res-score"></span>/100</p>
+                        <p><strong>Mitigation Frameworks:</strong></p>
+                        <ul id="water-res-recs"></ul>
+                        <p class="highlight-green"><strong>Projected Volumetric Savings:</strong> <span id="water-res-savings"></span></p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="responsible-ai" class="app-section">
+            <h2 class="section-title"><i class="fa-solid fa-shield-halved"></i> Responsible AI Charter & Trust Framework</h2>
+            <div class="responsible-ai-grid">
+                
+                <div class="dashboard-card asset-ethical-card">
+                    <div class="card-icon-header"><i class="fa-solid fa-scale-balanced-lucide fa-scale-balanced text-primary"></i></div>
+                    <h3>Algorithmic Fairness</h3>
+                    <p>Our mitigation models treat structures uniformly without cultural or socio-demographic bias. Baseline algorithms adjust parameters based on regional infrastructure conditions, ensuring recommendations remain equitable and practical for diverse campus settings.</p>
+                </div>
+
+                <div class="dashboard-card asset-ethical-card">
+                    <div class="card-icon-header"><i class="fa-solid fa-eye text-primary"></i></div>
+                    <h3>Transparency & Logic Openness</h3>
+                    <p>Green Scores are derived using open, mathematical calculations rather than opaque models. Users can track how metrics like electrical runtime and per capita water usage map directly to global carbon equivalent indexes.</p>
+                </div>
+
+                <div class="dashboard-card asset-ethical-card">
+                    <div class="card-icon-header"><i class="fa-solid fa-lock text-primary"></i></div>
+                    <h3>Data Privacy & Storage Boundaries</h3>
+                    <p>The system prioritizes user data protection. All calculated metrics and parameter configurations are saved locally in the browser via <code>LocalStorage</code>. No personal identification tracking tokens are transmitted across external cloud services or network nodes.</p>
+                </div>
+
+                <div class="dashboard-card asset-ethical-card">
+                    <div class="card-icon-header"><i class="fa-solid fa-graduation-cap text-primary"></i></div>
+                    <h3>Scientific Integrity vs. Greenwashing</h3>
+                    <p>Our recommendation engine uses verified, peer-reviewed environmental conservation logic. By anchoring suggestions to measurable carbon offset behaviors, the system avoids misleading sustainability claims or empty eco-labeling tokens.</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-card equation-breakdown-panel">
+                <h3>System Engine Calculation Logic</h3>
+                <p>The Aggregate Green Score algorithm calculates efficiency across key consumption vectors:</p>
+                <div class="code-math-box">
+                    Score = 100 - [ (AC_Hours × 2.5) + (Fan_Hours × 0.8) + (PC_Hours × 1.2) + (Printed_Pages × 0.15) + (Water_Liters × 0.2) ]
+                </div>
+                <p>Calculations are capped between 0 and 100. High values represent optimized, eco-efficient institutional resource management.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <button id="back-to-top-anchor" class="back-to-top-widget" title="Return to Top Space"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <footer class="app-footer">
+        <p>.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

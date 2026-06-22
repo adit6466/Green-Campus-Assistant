@@ -1,0 +1,297 @@
+/* ==========================================================================
+   GLOBAL DESIGN VARIABLES MATRIX (SUPPORTING LIGHT/DARK THEMES via GLASSMORPHISM)
+   ========================================================================== */
+:root {
+    --bg-base: #0b130e;
+    --bg-surface: rgba(20, 35, 25, 0.45);
+    --bg-card-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #f0f5f2;
+    --text-secondary: #a3b8ad;
+    --primary-glow: #10b981;
+    --primary-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    --accent-error: #ef4444;
+    --accent-warn: #f59e0b;
+    --blur-strength: 16px;
+    --transition-speed: 0.35s;
+}
+
+[data-theme="light"] {
+    --bg-base: #f4f7f5;
+    --bg-surface: rgba(255, 255, 255, 0.65);
+    --bg-card-border: rgba(0, 0, 0, 0.06);
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --primary-glow: #059669;
+    --primary-gradient: linear-gradient(135deg, #047857 0%, #059669 100%);
+}
+
+/* Base Document Reset Layer */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg-base);
+    color: var(--text-primary);
+    transition: background var(--transition-speed), color var(--transition-speed);
+    min-height: 100vh;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Glassmorphism Structural Component Blueprint Mixin Rules */
+.glass-panel {
+    background: var(--bg-surface);
+    backdrop-filter: blur(var(--blur-strength));
+    -webkit-backdrop-filter: blur(var(--blur-strength));
+    border: 1px solid var(--bg-card-border);
+    border-radius: 16px;
+}
+
+/* Loading Layout Screen Component Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: var(--bg-base);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity var(--transition-speed) ease;
+}
+.loading-overlay.dynamic-hidden {
+    opacity: 0; pointer-events: none;
+}
+.loader-spinner {
+    width: 60px; height: 60px;
+    border: 5px solid var(--text-secondary);
+    border-top-color: var(--primary-glow);
+    border-radius: 50%;
+    animation: rotateLoop 1s linear infinite;
+    margin-bottom: 1.5rem;
+}
+
+/* Global Navigation Top Menu Bar Layout */
+.navbar {
+    position: fixed;
+    top: 0; width: 100%; height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    z-index: 1000;
+    background: var(--bg-surface);
+    backdrop-filter: blur(var(--blur-strength));
+    border-bottom: 1px solid var(--bg-card-border);
+}
+.nav-brand {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 1.35rem; font-weight: 700; color: var(--primary-glow);
+}
+.environment-pulse {
+    animation: pulseGlow 2.5s infinite alternate;
+}
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-item {
+    text-decoration: none; color: var(--text-secondary);
+    font-weight: 500; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.5rem 0.85rem; border-radius: 8px; transition: all var(--transition-speed);
+}
+.nav-item:hover, .nav-item.active {
+    color: var(--text-primary); background: rgba(16, 185, 129, 0.15);
+}
+.btn-theme {
+    background: none; border: none; color: var(--text-primary);
+    font-size: 1.2rem; cursor: pointer; padding: 0.5rem;
+}
+
+/* Application Container Layout Space System */
+.app-container {
+    margin-top: 70px; padding: 2rem; max-width: 1400px;
+    margin-left: auto; margin-right: auto; min-height: calc(100vh - 140px);
+}
+.app-section { display: none; animation: viewInfiltration 0.45s ease forwards; }
+.app-section.active { display: block; }
+
+/* Dashboard Landing Blueprint Hero Banner Design Block */
+.hero-banner {
+    padding: 3rem 2rem; margin-bottom: 2rem; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.15) 0%, rgba(16, 185, 129, 0.05) 100%);
+    border: 1px solid var(--bg-card-border); backdrop-filter: blur(var(--blur-strength));
+}
+.hero-banner h1 { font-size: 2.5rem; margin-bottom: 0.75rem; color: var(--primary-glow); }
+.hero-banner p { color: var(--text-secondary); max-width: 800px; margin-bottom: 2rem; font-size: 1.1rem; }
+.hero-counters { display: flex; gap: 2rem; flex-wrap: wrap; }
+.counter-node {
+    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--bg-card-border);
+    padding: 1rem 2rem; border-radius: 12px; min-width: 160px; text-align: center;
+}
+.counter-val { font-size: 2rem; font-weight: 700; color: var(--text-primary); display: block; }
+
+/* Grid Dashboard Infrastructure Layout */
+.section-title { font-size: 1.6rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.dashboard-card {
+    background: var(--bg-surface); backdrop-filter: blur(var(--blur-strength));
+    border: 1px solid var(--bg-card-border); border-radius: 16px; padding: 1.5rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.dashboard-card:hover { transform: translateY(-4px); }
+
+/* Circular Metaphor Score Progress Meter Layout Graphic */
+.main-meter-box { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.circular-progress-wrapper { position: relative; margin: 1.5rem 0; width: 160px; height: 160px; }
+.progress-ring-svg { transform: rotate(-90deg); }
+.progress-ring-fill { transition: stroke-dashoffset 0.8s ease-in-out; }
+.progress-ring-value {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 1.8rem; font-weight: 700; color: var(--text-primary);
+}
+.rating-badge { padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; }
+.rank-excellent { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; }
+.rank-good { background: rgba(59, 130, 246, 0.2); color: #3b82f6; border: 1px solid #3b82f6; }
+.rank-average { background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid #f59e0b; }
+.rank-poor { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; }
+
+/* Subsystem Progress Bars Metrics Box Section */
+.progress-loops-box { display: flex; flex-direction: column; justify-content: space-between; }
+.vector-row { margin-bottom: 1.25rem; }
+.vector-row:last-child { margin-bottom: 0; }
+.vector-row .label { font-size: 0.9rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem; }
+.bar-shell { background: rgba(255, 255, 255, 0.1); border-radius: 8px; height: 12px; overflow: hidden; margin-bottom: 0.25rem; }
+.bar-fill { height: 100%; background: var(--primary-gradient); width: 0%; transition: width 0.6s ease; }
+.val-txt { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+
+/* Executive Report Compilation Workspace Style Architecture */
+.report-generation-hub { margin-bottom: 2rem; }
+.report-generation-hub h3 { margin-bottom: 0.5rem; }
+.report-generation-hub p { color: var(--text-secondary); margin-bottom: 1.2rem; }
+.report-render-box {
+    margin-top: 1.5rem; border-radius: 12px; background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--bg-card-border); padding: 1.5rem;
+}
+.report-print-node { color: var(--text-primary); line-height: 1.6; font-size: 0.95rem; margin-bottom: 1.5rem; }
+.report-print-node h3 { color: var(--primary-glow); border-bottom: 1px solid var(--bg-card-border); padding-bottom: 0.5rem; margin: 1rem 0; }
+.report-print-node ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+
+/* Chatbot Interface Styling Modules */
+.chat-layout-container {
+    background: var(--bg-surface); border: 1px solid var(--bg-card-border);
+    border-radius: 16px; display: flex; flex-direction: column; height: 600px; overflow: hidden;
+}
+.chat-quick-tags { display: flex; gap: 0.5rem; padding: 1rem; background: rgba(0,0,0,0.1); overflow-x: auto; }
+.quick-suggest-btn {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--bg-card-border); color: var(--text-primary);
+    padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
+    transition: background var(--transition-speed);
+}
+.quick-suggest-btn:hover { background: rgba(16, 185, 129, 0.2); }
+.chat-history-viewport { flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+.chat-bubble { max-width: 75%; padding: 0.85rem 1.25rem; border-radius: 12px; font-size: 0.95rem; line-height: 1.5; }
+.bot-bubble { background: rgba(255,255,255,0.05); align-self: flex-start; border-bottom-left-radius: 2px; }
+.user-bubble { background: var(--primary-gradient); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
+.chat-time { display: block; font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.35rem; text-align: right; }
+.chat-control-form { display: flex; padding: 1rem; background: rgba(0,0,0,0.15); border-top: 1px solid var(--bg-card-border); }
+.chat-control-form input {
+    flex: 1; background: rgba(0,0,0,0.2); border: 1px solid var(--bg-card-border);
+    color: var(--text-primary); padding: 0.75rem 1.25rem; border-radius: 8px; font-size: 0.95rem; outline: none;
+}
+.btn-chat-send {
+    background: var(--primary-gradient); border: none; color: white; width: 45px; height: 45px;
+    border-radius: 8px; margin-left: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+
+/* Chat Dynamic Typing Loading Animation Bubble Components */
+.chat-loading-dot-row { padding: 1rem; display: flex; gap: 0.35rem; align-items: center; margin-left: 1.5rem; }
+.chat-loading-dot-row span { width: 8px; height: 8px; background: var(--text-secondary); border-radius: 50%; animation: dotBounce 1.4s infinite ease-in-out both; }
+.chat-loading-dot-row span:nth-child(1) { animation-delay: -0.32s; }
+.chat-loading-dot-row span:nth-child(2) { animation-delay: -0.16s; }
+
+/* Optimization Tool Configurator Workspace Panel Setup Layouts */
+.calculators-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 1.5rem; }
+@media (max-width: 550px) { .calculators-grid { grid-template-columns: 1fr; } }
+.tool-card { display: flex; flex-direction: column; justify-content: flex-start; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500; }
+.form-group input {
+    width: 100%; background: rgba(0,0,0,0.15); border: 1px solid var(--bg-card-border);
+    color: var(--text-primary); padding: 0.65rem 1rem; border-radius: 8px; outline: none;
+}
+.form-row-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.input-action-row { display: flex; gap: 0.5rem; }
+.btn-action-trigger { background: var(--primary-gradient); border: none; color: white; padding: 0 1.25rem; border-radius: 8px; cursor: pointer; }
+
+/* Reusable Standard Layout Control UI Elements Button Classes */
+.btn-primary {
+    background: var(--primary-gradient); color: white; padding: 0.75rem 1.5rem;
+    border: none; border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-secondary {
+    background: rgba(255,255,255,0.05); color: var(--text-primary); padding: 0.75rem 1.5rem;
+    border: 1px solid var(--bg-card-border); border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-submit-tool {
+    background: rgba(16, 185, 129, 0.1); border: 1px solid var(--primary-glow); color: var(--primary-glow);
+    padding: 0.75rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all var(--transition-speed);
+}
+.btn-submit-tool:hover { background: var(--primary-gradient); color: white; }
+.w-100 { width: 100%; }
+
+/* Internal Injected Interactive Output Analysis Node Shells */
+.inner-response-node {
+    margin-top: 1.25rem; padding: 1.25rem; border-radius: 10px;
+    background: rgba(0,0,0,0.15); border-left: 4px solid var(--primary-glow);
+    animation: foldOpen 0.3s ease-out forwards; font-size: 0.9rem; line-height: 1.5;
+}
+.inner-response-node h4 { margin-bottom: 0.5rem; color: var(--primary-glow); }
+.inner-response-node p { margin-bottom: 0.4rem; }
+.highlight-green { color: #10b981; font-weight: 600; }
+
+/* Responsible AI Grid & Framework Element Blocks */
+.responsible-ai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.asset-ethical-card { text-align: center; padding: 2rem 1.5rem; }
+.card-icon-header { font-size: 2.2rem; margin-bottom: 1rem; color: var(--primary-glow); }
+.asset-ethical-card p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-top: 0.5rem; }
+.equation-breakdown-panel { background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(16,185,129,0.02) 100%); }
+.code-math-box {
+    background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; font-family: 'Courier New', Courier, monospace;
+    text-align: center; margin: 1rem 0; border: 1px solid var(--bg-card-border); color: #34d399; font-weight: 600; overflow-x: auto;
+}
+
+/* Toast Message Engine Structural Components Layer */
+.toast-wrapper { position: fixed; bottom: 2rem; right: 2rem; z-index: 2000; display: flex; flex-direction: column; gap: 0.75rem; }
+.toast-msg {
+    background: rgba(20,20,20,0.85); backdrop-filter: blur(8px); border-left: 4px solid var(--primary-glow);
+    color: white; padding: 0.85rem 1.5rem; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; animation: slideInToast 0.3s forwards;
+}
+
+/* Back-To-Top Widget Button Layer */
+.back-to-top-widget {
+    position: fixed; bottom: 2rem; left: 2rem; width: 45px; height: 45px; border-radius: 50%;
+    background: var(--primary-gradient); border: none; color: white; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none;
+    transition: opacity var(--transition-speed), transform var(--transition-speed); z-index: 999;
+}
+.back-to-top-widget.visible { opacity: 1; pointer-events: auto; }
+.back-to-top-widget:hover { transform: scale(1.1); }
+
+/* Global App Footer Structural Layer */
+.app-footer { border-top: 1px solid var(--bg-card-border); padding: 1.5rem 2rem; text-align: center; font-size: 0.85rem; color: var(--text-secondary); margin-top: 2rem; }
+
+/* Control Visibility Class Utility */
+.dynamic-hidden { display: none !important; }
+
+/* ==========================================================================
+   ANIMATION TIME MATRIX ARCHITECTURES
+   ========================================================================== */
+@keyframes rotateLoop { 100% { transform: rotate(360deg); } }
+@keyframes pulseGlow { 0% { transform: scale(1); filter: drop-shadow(0 0 2px var(--primary-glow)); } 100% { transform: scale(1.08); filter: drop-shadow(0 0 8px var(--primary-glow)); } }
+@keyframes viewInfiltration { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes dotBounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1.0); } }
+@keyframes foldOpen { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes slideInToast { 0% { transform: translateX(120%); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
